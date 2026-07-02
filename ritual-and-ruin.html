@@ -300,6 +300,17 @@
       box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
     }
 
+    /* ── Teaser video ── */
+    .game-teaser-video {
+      display: block;
+      width: 100%;
+      max-height: 640px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 3rem;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    }
+
     /* ── Floaters ── */
     @keyframes floatA {
       0%, 100% { transform: translateY(0) rotate(var(--rot)); }
@@ -415,6 +426,7 @@
           <img src="images/Characters.png" alt="Ritual &amp; Ruin — character art" class="game-hero-characters-img">
         </div>
       </div>
+      <video class="game-teaser-video" src="videos/ritual-and-ruin-teaser.mp4" autoplay loop muted playsinline></video>
     </div>
   </section>
 
@@ -429,7 +441,7 @@
         <script async data-uid="fc14091ca0" src="https://playinstigator.kit.com/fc14091ca0/index.js"></script>
       </div>
       <div class="game-signup-cta">
-        <a href="/playtest-form.html" class="btn-feedback">Played at a playtest? Leave feedback →</a>
+        <a href="/playtest-form.html" class="btn-feedback">Played it? Leave feedback →</a>
       </div>
     </div>
   </section>
