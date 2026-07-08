@@ -1,6 +1,10 @@
 # Runtime artifacts
 scripts/devlog_update.log
 
+# Agent-context docs — kept local, not published to the public repo
+/AGENTS.md
+/README.md
+
 # OMC tooling state
 .omc/
 
