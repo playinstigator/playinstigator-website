@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tell us how it played</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../form.css">
+</head>
+<body>
+<nav><a class="logo" href="https://playinstigator.com/"><b>Play</b> Instigator</a></nav>
+<main>
+<div id="ask">
+<p class="game" data-game>the game</p>
+<h1>Tell us how it played</h1>
+<p class="premise"><b>This is still an alpha.</b> The art and the balance of the parts are placeholders, and both will change.</p>
+<form id="form" data-form="feedback" method="dialog" novalidate>
+<div class="q"><label for="a1">What do you like about the gameplay?</label><textarea id="a1" name="like" maxlength="4000"></textarea></div>
+<div class="q"><label for="a2">What do you NOT like about the gameplay?</label><textarea id="a2" name="dislike" maxlength="4000"></textarea></div>
+<div class="q"><label for="a3">Any other feedback or suggestions?</label><textarea id="a3" name="other" maxlength="4000"></textarea></div>
+<p id="auto" class="small auto" hidden></p>
+<p id="err" class="err" role="alert" hidden>Write something in one of the boxes first.</p>
+<div class="trap" aria-hidden="true"><label>Leave this box empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="stuck" class="err">This page can't send right now. Reload it, or turn on JavaScript in your browser.</p>
+<button disabled>Send</button>
+</form>
+</div>
+<div id="sent" hidden>
+<h1 class="done" tabindex="-1">Thank you. It's sent.</h1>
+<p class="small">It helps us decide what to change next.</p>
+<div class="card" id="signup">
+<h2>Want to know when there's something new in <span data-game>the game</span>?</h2>
+<form id="join" method="dialog" novalidate>
+<input type="email" id="email" name="email_address" required autocomplete="email" aria-label="Email address" placeholder="Email address">
+<p id="joinerr" class="err" role="alert" hidden></p>
+<button disabled><svg class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>Tell me when there's something new</button>
+</form>
+<p class="small">Only game updates from Play Instigator. Every email has a link to stop.</p>
+<p class="small">Your email is kept apart from what you just sent, and we don't match the two. Kit, a US company, sends the emails for us. <a href="https://playinstigator.com/privacy.html">Privacy</a></p>
+</div>
+<div class="card" id="check" role="status" hidden>
+<h2>You're on the list.</h2>
+<p>If you get an email asking you to confirm, press the button in it.</p>
+</div>
+</div>
+</main>
+<footer><span>Play Instigator, Singapore</span><a href="https://playinstigator.com/privacy.html">Privacy</a></footer>
+<script src="../game.js"></script>
+<script src="../form.js"></script>
+</body>
+</html>

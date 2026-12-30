@@ -1,0 +1,43 @@
+/* The two player forms in the look of playinstigator.com. Colours, fonts, header, choice rows and the pill button are copied from its playtest-form.html (25-12-2026).
+   One change: box outlines use the site's lighter grey (#4a4745), because #2e2b28 can hardly be seen on the dark ground. */
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1C1917;--surface:#242120;--raised:#2a2724;--text:#F9F5F1;--muted:#c8c3be;--accent:#FF3344;--dim:rgba(255,51,68,.12);--border:#2e2b28;--line:#4a4745;--ok:#81FDC1}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Figtree,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-wrap:break-word}
+[hidden]{display:none!important}
+a{color:inherit}
+nav{padding:1.25rem clamp(1.25rem,5vw,2.5rem);border-bottom:1px solid var(--border)}
+.logo{font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800}
+.logo b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--accent)}
+main{max-width:640px;margin:0 auto;padding:2.5rem clamp(1.25rem,5vw,2.5rem) 4rem}
+.game{font:600 .9375rem 'Plus Jakarta Sans',sans-serif;color:var(--accent);margin-bottom:.5rem}
+h1,h2,legend,.q>label:not(.row){font-family:Fredoka,sans-serif;font-weight:700;line-height:1.2}
+h1{font-size:clamp(2rem,7vw,2.5rem);letter-spacing:-.01em;margin-bottom:1rem}
+h2{font-size:1.5rem;margin-bottom:.5rem}
+.premise{border-left:3px solid var(--accent);padding-left:1.125rem;margin-bottom:1rem}
+.premise b{font-weight:600}.premise,.small{color:var(--muted)}.premise b{color:var(--text)}
+.small{font-size:1rem}
+.q{border:0;margin-top:2rem}
+legend,.q>label:not(.row){display:block;font-size:1.375rem;margin-bottom:.25rem}
+.need{font:500 .9375rem Figtree,sans-serif;color:var(--muted);}
+textarea,input[type=email]{width:100%;margin-top:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:.875rem 1rem}
+textarea{min-height:104px;resize:vertical;display:block}
+textarea:focus,input:focus{border-color:var(--accent);background:var(--raised)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:.75rem;align-items:center;margin-top:.5rem;min-height:48px;padding:.625rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.row input{appearance:none;flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:50%}
+.row input:checked{border:6px solid var(--accent);background:#fff}
+.row:has(:checked){border-color:var(--accent);background:var(--dim)}
+legend+.row{margin-top:.75rem}
+button{width:100%;min-height:54px;border:0;border-radius:50px;background:var(--accent);color:var(--text);font:700 1.125rem Fredoka,sans-serif;letter-spacing:.02em;cursor:pointer;margin-top:1rem}
+button:hover{background:#ff1a2e}button:disabled{opacity:.6;cursor:default}
+.auto{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.err{color:#fca5a5;margin-top:.75rem}
+.trap{position:absolute;left:-9999px}
+.card{margin-top:2.5rem;padding:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.card p+p,.card form+p{margin-top:.75rem}
+.done{font-size:1.5rem;margin-bottom:.25rem}.done::before{content:"\2713";display:inline-grid;place-content:center;width:1.75rem;height:1.75rem;margin-right:.625rem;border-radius:50%;background:var(--ok);color:var(--bg);font:700 1rem Figtree,sans-serif;vertical-align:.125rem}
+.done:focus{outline:0}
+#signup{margin-top:1.5rem;padding:clamp(1.25rem,5vw,2.25rem);border:2px solid var(--accent)}
+#signup h2{font-size:clamp(1.75rem,7vw,2.25rem);margin-bottom:.75rem}
+#signup button{display:flex;align-items:center;justify-content:center;gap:.625rem;padding:.75rem 1rem;line-height:1.2}.mail{flex:none;width:26px;height:26px}
+footer{max-width:640px;margin:0 auto;padding:1.25rem clamp(1.25rem,5vw,2.5rem) 2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:1rem}
