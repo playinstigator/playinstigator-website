@@ -272,6 +272,9 @@
         padding-top: clamp(2rem, 5vw, 3rem);
       }
     }
+  
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 800px) { .nav-links { display: flex; } .nav-links a:not(.keep) { display: none; } }
   </style>
 </head>
 <body>
@@ -283,10 +286,11 @@
     </div>
     <div class="nav-links">
       <a href="/#game">Games</a>
+      <a class="keep" href="/ideas-graveyard.html">Ideas Graveyard</a>
       <a href="/#about">About</a>
       <a href="/blog.html" style="color: var(--text);">Blog</a>
       <a href="/#follow">Follow</a>
-      <a href="/#follow" class="nav-cta filled">Get updates</a>
+      <a href="/#follow" class="nav-cta filled">Get the demo email</a>
     </div>
   </nav>
 

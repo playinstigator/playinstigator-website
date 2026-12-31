@@ -752,7 +752,7 @@
     /* ── Floaters (shared from style.css if loaded) ── */
     .floater {
       position: absolute;
-      z-index: 1;
+      z-index: -1;
       pointer-events: none;
     }
 
@@ -773,12 +773,20 @@
     .floater.fB { animation: pfFloatB var(--dur) ease-in-out infinite; animation-delay: var(--delay); }
     .floater.fC { animation: pfFloatC var(--dur) ease-in-out infinite; animation-delay: var(--delay); }
   </style>
+  <style>
+    .pf-nav-link { margin-left: auto; margin-right: 1.25rem; font-size: 0.875rem; color: var(--text-muted); text-decoration: none; }
+    .pf-nav-link:hover { color: var(--text); }
+    section { isolation: isolate; } /* the floating shapes stay behind pictures and words */
+    .pf-card-art.mt-art { background: linear-gradient(#df8a1d 50%, #b46a11 50%); }
+    .mt-art video { display: block; width: 100%; height: auto; }
+  </style>
 </head>
 <body>
 
   <!-- NAV -->
   <nav class="pf-nav">
     <a href="/" class="pf-nav-logo"><span class="play">Play</span> <span class="instigator">Instigator</span></a>
+    <a class="pf-nav-link" href="/ideas-graveyard.html">Ideas Graveyard</a>
     <button id="pf-theme-toggle" class="pf-theme-toggle" aria-label="Toggle light mode" title="Toggle light mode">
       <svg class="pf-theme-icon pf-theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4"/>
@@ -807,7 +815,7 @@
       </div>
 
       <p class="pf-intro">
-        Entertainment doesn't have to be brainrotting, brainwashing, or an escape from real life. I make <strong>games and transmedia entertainment</strong> that explores life's difficulty <em>with you</em> — building <strong>Play Instigator</strong> from Singapore.
+        Entertainment doesn't have to be brainrotting, brainwashing, or an escape from real life. I make <strong>games and transmedia entertainment</strong> that explores life <em>with you</em>, building <strong>Play Instigator</strong> from Singapore.
       </p>
 
       <div class="pf-meta">
@@ -840,39 +848,25 @@
 
       <div class="pf-projects">
 
-        <!-- RITUAL & RUIN -->
+        <!-- MECHA TECHNICA -->
         <article class="pf-card featured">
-          <div class="pf-card-art ritual">
-            <img src="images/Characters.png" alt="Ritual &amp; Ruin — character art" class="framed" />
+          <div class="pf-card-art cover-art mt-art">
+            <video class="" src="videos/mecha-technica-title.mp4" poster="images/mecha-technica-title.jpg" aria-label="Mecha Technica. Build your bots. Deploy to fight. Robots clash in front of an orange wall." autoplay loop muted playsinline></video>
           </div>
           <div class="pf-card-body">
             <div class="pf-card-meta">
-              <span class="pf-tag accent">In Development</span>
+              <span class="pf-tag accent">Free alpha</span>
               <span class="pf-tag">Game</span>
-              <span class="pf-tag">PC / Steam</span>
+              <span class="pf-tag">Browser</span>
             </div>
-            <h3 class="pf-card-title">Ritual &amp; Ruin</h3>
-            <p class="pf-card-tagline">2v2 local co-op party game · Alpha prototype</p>
+            <h3 class="pf-card-title">Mecha Technica</h3>
+            <p class="pf-card-tagline">Auto battler, robot builder, strategy</p>
             <p class="pf-card-desc">
-              Tiny creatures haul blood to forbidden altars, evolve into something cosmic and wrong, then hunt each other in their final moments. A 5–10 minute round about persistence in the face of uncertainty — and what tapping into something bigger than yourself costs you.
+              Build robots from parts, then send them down four lanes. You choose which robot, which lane, how it moves and what it aims at first. After that it fights on its own.
             </p>
-            <div class="pf-card-role">
-              <div class="pf-card-role-item">
-                <span class="pf-card-role-label">Role</span>
-                <span class="pf-card-role-value">Designer · Director · Solo dev</span>
-              </div>
-              <div class="pf-card-role-item">
-                <span class="pf-card-role-label">Status</span>
-                <span class="pf-card-role-value">Playable alpha</span>
-              </div>
-              <div class="pf-card-role-item">
-                <span class="pf-card-role-label">Theme</span>
-                <span class="pf-card-role-value">Persistence · Cosmic horror · Cute</span>
-              </div>
-            </div>
             <div class="pf-card-links">
-              <a href="/ritual-and-ruin.html" class="pf-card-link accent">Game page →</a>
-              <a href="/blog.html" class="pf-card-link">Dev log →</a>
+              <a href="https://playinstigator.itch.io/mecha-technica" class="pf-card-link accent">Play it free →</a>
+              <a href="/mecha-technica.html" class="pf-card-link">Game page →</a>
             </div>
           </div>
         </article>
@@ -986,7 +980,7 @@
           <div class="pf-essay-kicker">Essay · Design philosophy</div>
           <h3 class="pf-essay-title">Entertainment for Transformation</h3>
           <p class="pf-essay-snip">
-            The argument behind Play Instigator: entertainment doesn't have to be brainrotting, brainwashing, or escapist. It can explore life's difficulty with you — and that's not a niche, it's an unmet need. What it's for, why it exists, and what kind of partners I'm looking for.
+            The argument behind Play Instigator: entertainment doesn't have to be brainrotting, brainwashing, or escapist. It can explore life with you, and that's not a niche, it's an unmet need. What it's for, why it exists, and what kind of partners I'm looking for.
           </p>
           <span class="pf-essay-status">Manifesto · Available on request</span>
         </article>
@@ -1004,7 +998,7 @@
     <div class="container">
       <h2 class="pf-contact-title">Want to build something together?</h2>
       <p class="pf-contact-sub">
-        I'm open to collaborators on Ritual &amp; Ruin, partners for the transmedia collective, and conversations with people building toward a similar idea of what entertainment could be. Email is the best way to reach me.
+        I'm open to partners for the transmedia collective and conversations with people building toward a similar idea of what entertainment could be. Email is the best way to reach me.
       </p>
       <div class="pf-contact-row">
         <a href="mailto:collab@playinstigator.com" class="pf-contact-btn">collab@playinstigator.com</a>

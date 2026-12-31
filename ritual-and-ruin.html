@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ritual & Ruin — 2v2 Local Co-op Party Game</title>
-  <meta name="description" content="Ritual & Ruin is a 2v2 local co-op party game where tiny creatures carry blood to forbidden altars, evolve into something terrifying, and hunt each other down. Coming to Steam." />
+  <meta name="description" content="Ritual & Ruin is a 2v2 local co-op party game where tiny creatures carry blood to forbidden altars, evolve into something terrifying, and hunt each other down." />
   <meta property="og:title" content="Ritual & Ruin" />
   <meta property="og:description" content="Tiny creatures hauling blood through forbidden rituals, evolving into something wrong, then hunting each other. 2v2 local co-op party game for PC." />
   <meta property="og:type" content="website" />
@@ -325,7 +325,7 @@
       50% { transform: translateY(-8px) rotate(var(--rot)); }
     }
 
-    .floater { position: absolute; z-index: 1; pointer-events: none; }
+    .floater { position: absolute; z-index: -1; pointer-events: none; }
     .floater.fA { animation: floatA var(--dur) ease-in-out infinite; animation-delay: var(--delay); }
     .floater.fB { animation: floatB var(--dur) ease-in-out infinite; animation-delay: var(--delay); }
     .floater.fC { animation: floatC var(--dur) ease-in-out infinite; animation-delay: var(--delay); }
@@ -372,6 +372,10 @@
         width: 100%;
       }
     }
+    section { isolation: isolate; } /* the floating shapes stay behind pictures and words */
+  
+    .game-hero-nav-links a { white-space: nowrap; }
+    @media (max-width: 800px) { .game-hero-nav-links { display: flex; } .game-hero-nav-links a:not(.keep) { display: none; } }
   </style>
 </head>
 <body>
@@ -381,8 +385,8 @@
     <a href="/" class="game-hero-nav-logo"><span class="play">Play</span> <span class="instigator">Instigator</span></a>
     <div class="game-hero-nav-links">
       <a href="/">Studio</a>
-      <a href="/blog.html">Blog</a>
-      <a href="#signup">Get updates</a>
+      <a class="keep" href="/ideas-graveyard.html">Ideas Graveyard</a>
+      <a href="#signup">Get the demo email</a>
     </div>
   </nav>
 
@@ -397,7 +401,7 @@
     <div class="game-hero-content">
       <div class="game-hero-grid">
         <div class="game-hero-text">
-          <div class="game-hero-label">Now in Development</div>
+          <div class="game-hero-label"><a href="/ideas-graveyard.html">Ideas Graveyard</a></div>
           <img src="images/Title.png" alt="Ritual &amp; Ruin" class="game-hero-title-img">
           <p class="game-hero-tagline">Can you outlast?</p>
           <p class="game-hero-description">
@@ -410,7 +414,7 @@
             </div>
             <div class="game-hero-detail">
               <span class="game-hero-detail-label">Platform</span>
-              <span class="game-hero-detail-value">PC — Steam</span>
+              <span class="game-hero-detail-value">PC</span>
             </div>
             <div class="game-hero-detail">
               <span class="game-hero-detail-label">Session</span>
@@ -418,7 +422,7 @@
             </div>
             <div class="game-hero-detail">
               <span class="game-hero-detail-label">Status</span>
-              <span class="game-hero-detail-value">Alpha Prototype</span>
+              <span class="game-hero-detail-value">We're not working on it for now</span>
             </div>
           </div>
         </div>
@@ -435,8 +439,8 @@
     <div class="floater fC" style="--rot:-8deg;--dur:7s;--delay:0.2s;width:13px;height:13px;border-radius:50%;background:#974DFF;top:20%;right:6%;opacity:0.3;"></div>
     <div class="floater fA" style="--rot:12deg;--dur:5.5s;--delay:0.9s;width:18px;height:7px;border-radius:999px;background:#FFF066;bottom:25%;left:4%;opacity:0.28;"></div>
     <div class="container">
-      <h2>Stay in the loop</h2>
-      <p class="game-signup-sub">Get development updates, playtesting invitations, and release news. No spam.</p>
+      <h2>Let me know when the Mecha Technica demo is out</h2>
+      <p class="game-signup-sub">Only emails about our games. Every email has a link to stop.</p>
       <div class="game-signup-form">
         <script async data-uid="fc14091ca0" src="https://playinstigator.kit.com/fc14091ca0/index.js"></script>
       </div>

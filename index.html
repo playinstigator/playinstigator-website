@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Play Instigator — Instigating real play.</title>
-  <meta name="description" content="Play Instigator makes entertainment that explores life's difficulty with you. Not brainrot, not brainwashing, not an escape — real play. Currently making Ritual &amp; Ruin." />
+  <title>Play Instigator: Instigating real play.</title>
+  <meta name="description" content="Play Instigator makes entertainment that explores life with you. Not brainrot, not brainwashing, not an escape. Real play. Now making Mecha Technica, a robot auto battler with a free alpha." />
   <meta property="og:title" content="Play Instigator" />
   <meta property="og:description" content="Entertainment doesn't have to be brainrotting, brainwashing, or an escape from real life. We instigate real play." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://playinstigator.com" />
+  <meta property="og:image" content="https://playinstigator.com/images/mecha-technica-title.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -208,9 +209,49 @@
       color: #F9F5F1;
     }
 
-    .hero-form {
+    .hero-ask {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.3;
       margin-top: 1.8rem;
       max-width: 480px;
+      scroll-margin-top: 6rem; /* the game's Menu opens /#signup: not under the bar */
+    }
+
+    .hero-form {
+      margin-top: 0.9rem;
+      max-width: 480px;
+    }
+
+    /* Mecha Technica beside the headline */
+    .hero-shot {
+      position: absolute;
+      right: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(44vw, 760px);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    }
+    .hero-shot video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    .v2-hero .info-line { font-size: 0.8rem; color: rgba(249,245,241,0.7); }
+    @media (max-width: 1100px) {
+      .hero-shot { position: static; transform: none; width: 100%; max-width: 640px; margin-top: 1.25rem; }
+      .v2-hero { height: auto; min-height: calc(100svh - 65px); padding-top: 1.5rem; padding-bottom: 3rem; padding-right: 1.5rem; }
+    }
+
+    .hero-forms {
+      margin-top: 1rem;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .hero-forms a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* ── Mobile overrides (must live here to override base inline styles above) ── */
@@ -277,6 +318,22 @@
         font-size: 2rem;
       }
     }
+  
+    /* The floating shapes go behind pictures and words */
+    section:not(#hero) { isolation: isolate; }
+    section:not(#hero) > .floater { z-index: -1; }
+
+    /* Mecha Technica's part */
+    .mt-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+    .mt-build { display: block; width: 100%; border-radius: 12px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6); }
+    .mt-grid .game-description { color: #b3aca6; font-weight: 400; }
+    .mt-grid .game-detail { flex: 1 1 40%; }
+    @media (max-width: 768px) { .mt-grid { grid-template-columns: 1fr; } }
+  
+    .hero-nav-links a { white-space: nowrap; }
+    @media (max-width: 800px) { .hero-nav-links { display: flex; } .hero-nav-links a:not(.keep) { display: none; } }
+      .hero-ask { margin-bottom: 0.15rem; }
+    .ask-now { font-size: 0.9rem; color: #b3aca6; margin-bottom: 0.75rem; }
   </style>
 </head>
 <body>
@@ -301,11 +358,11 @@
       <nav class="hero-nav">
         <div class="hero-nav-logo"><span class="play">Play</span> <span class="instigator">Instigator</span></div>
         <div class="hero-nav-links">
-          <a href="/ritual-and-ruin.html">Ritual &amp; Ruin</a>
+          <a href="/mecha-technica.html">Mecha Technica</a>
+      <a class="keep" href="/ideas-graveyard.html">Ideas Graveyard</a>
           <a href="#about">About</a>
-          <a href="/blog.html">Blog</a>
           <a href="#follow">Follow</a>
-          <a href="#follow" class="nav-cta filled">Get updates</a>
+          <a href="#follow" class="nav-cta filled">Get the demo email</a>
         </div>
       </nav>
 
@@ -321,16 +378,21 @@
             <span class="headline-fill">INSTIGATOR</span>
           </div>
         </div>
-        <div class="info-line">Ritual &amp; Ruin · 2v2 · Steam · 5–10 min</div>
+        <a class="hero-shot" href="/mecha-technica.html"><video class="" src="videos/mecha-technica-title.mp4" poster="images/mecha-technica-title.jpg" aria-label="Mecha Technica. Build your bots. Deploy to fight. Robots clash in front of an orange wall." autoplay loop muted playsinline></video></a>
+        <div class="info-line"><span data-game>Our robot game</span> · Build robots, send them to fight</div>
+        <div class="cta-row" style="margin-top:1.1rem"><a class="cta-btn accent" href="https://playinstigator.itch.io/mecha-technica">Play it free →</a></div>
+        <p class="hero-ask" id="signup">Let me know when the demo is out</p>
+        <p class="ask-now">The alpha is playable now. The demo comes later.</p>
         <div class="hero-form">
           <script async data-uid="fc14091ca0" src="https://playinstigator.kit.com/fc14091ca0/index.js"></script>
         </div>
+        <p class="hero-forms">Played it? <a href="/feedback/">Tell us how it played</a> or <a href="/bug/">report a bug</a>.</p>
       </div>
 
     </div>
   </section>
 
-  <!-- GAME -->
+  <!-- GAME: MECHA TECHNICA -->
   <section class="game" id="game" style="position:relative;overflow:hidden;">
     <div class="floater fA" style="--rot:7deg;--dur:6s;--delay:0s;width:14px;height:14px;border-radius:50%;background:#FF3344;top:12%;right:6%;opacity:0.35;"></div>
     <div class="floater fB" style="--rot:-11deg;--dur:8s;--delay:0.5s;width:22px;height:9px;border-radius:999px;background:#57E0FF;top:35%;right:14%;opacity:0.3;"></div>
@@ -339,41 +401,42 @@
     <div class="floater fB" style="--rot:9deg;--dur:9s;--delay:1.4s;width:20px;height:8px;border-radius:999px;background:#81FDC1;top:58%;left:3%;opacity:0.28;"></div>
     <div class="floater fC" style="--rot:-4deg;--dur:6.5s;--delay:0.7s;width:10px;height:10px;border-radius:3px;background:#FF3344;top:75%;right:18%;opacity:0.25;"></div>
     <div class="container">
-      <div class="game-label">Now in Development</div>
-      <img src="images/Title.png" alt="Ritual &amp; Ruin" class="game-title-img">
-      <video class="game-teaser-video" src="videos/ritual-and-ruin-teaser.mp4" autoplay loop muted playsinline></video>
-      <div class="game-grid">
+      <div class="game-label">Free alpha</div>
+      <h2 class="game-title">Mecha Technica</h2>
+      <p class="game-tagline">Build your bots. Deploy to fight.</p>
+      <video class="game-teaser-video" src="videos/mecha-technica-fight.mp4" poster="images/mecha-technica-fight.jpg" aria-label="A fight: robots walk down four lanes toward the goal and shoot" autoplay loop muted playsinline></video>
+      <div class="game-grid mt-grid">
         <div class="game-content">
-          <p class="game-tagline">Can you outlast?</p>
           <p class="game-description">
-            Tiny creatures hauling blood through forbidden rituals, evolving into something wrong, then hunting each other in their final moments. You work together to carry blood to altars, and the ritual grants you power. Power that transforms cute into something that shouldn't exist. Then the hunt begins.
+            Build robots from parts, then send them down four lanes. You choose which robot, which lane, how it moves and what it aims at first. After that it fights on its own.
+          </p>
+          <p class="game-description">
+            Get your robots to the other side to score. The first to 20 wins.
           </p>
           <div class="game-details">
             <div class="game-detail">
-              <span class="detail-label">Format</span>
-              <span class="detail-value">2v2 / Local Co-op</span>
+              <span class="detail-label">Kind</span>
+              <span class="detail-value">Auto battler, robot builder, strategy</span>
             </div>
             <div class="game-detail">
-              <span class="detail-label">Platform</span>
-              <span class="detail-value">PC — Steam</span>
+              <span class="detail-label">Price</span>
+              <span class="detail-value">Free</span>
             </div>
             <div class="game-detail">
-              <span class="detail-label">Session</span>
-              <span class="detail-value">5–10 minutes</span>
+              <span class="detail-label">Play it</span>
+              <span class="detail-value">In your browser, on a computer</span>
             </div>
             <div class="game-detail">
               <span class="detail-label">Status</span>
-              <span class="detail-value">Alpha Prototype</span>
+              <span class="detail-value">Alpha</span>
             </div>
           </div>
           <div class="game-cta">
-            <a href="/playtest-form.html" class="btn-feedback">Played it? Leave feedback →</a>
-            <a href="#hero" class="btn-secondary">Join the mailing list</a>
+            <a href="https://playinstigator.itch.io/mecha-technica" class="btn-feedback">Play it free →</a>
+            <a href="/mecha-technica.html" class="btn-secondary">More about the game</a>
           </div>
         </div>
-        <div class="game-art-col">
-          <img src="images/Characters.png" alt="Ritual &amp; Ruin — character art" class="game-characters-img">
-        </div>
+        <video class="mt-build" src="videos/mecha-technica-build.mp4" poster="images/mecha-technica-build.jpg" aria-label="The garage: a robot changes its body, arms, legs and head" autoplay loop muted playsinline></video>
       </div>
     </div>
   </section>
@@ -391,13 +454,10 @@
       </div>
       <div class="about-right">
         <p>
-          Entertainment doesn't have to be brainrotting, brainwashing, or an escape from real life. It can explore life's difficulty with you.
+          Entertainment doesn't have to be brainrotting, brainwashing, or an escape from real life. We make entertainment that explores life with you.
         </p>
         <p>
-          One person, based in Singapore, in the messy middle of making the first one.
-        </p>
-        <p class="about-mission">
-          "We make entertainment that explores life's difficulty with you."
+          One person, based in Singapore, making Mecha Technica.
         </p>
       </div>
     </div>
@@ -411,11 +471,12 @@
     <div class="floater fB" style="--rot:-12deg;--dur:5.5s;--delay:0.3s;width:14px;height:14px;border-radius:50%;background:#974DFF;bottom:22%;right:9%;opacity:0.3;"></div>
     <div class="floater fA" style="--rot:8deg;--dur:9s;--delay:1.3s;width:18px;height:7px;border-radius:999px;background:#81FDC1;top:65%;left:3%;opacity:0.25;"></div>
     <div class="container">
-      <h2>Follow the journey</h2>
-      <p class="follow-sub">We're building in public. Rough edges and all.</p>
+      <h2>Let me know when the demo is out</h2>
+      <p class="follow-sub">The alpha is playable now. The demo comes later.</p>
       <div class="follow-form">
         <script async data-uid="fc14091ca0" src="https://playinstigator.kit.com/fc14091ca0/index.js"></script>
       </div>
+      <p class="follow-sub">I'm building in public. Rough edges and all.</p>
       <div class="follow-links">
         <a href="https://www.instagram.com/playinstigator" target="_blank" rel="noopener" class="follow-link">
           <svg class="follow-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -454,7 +515,7 @@
     <div class="container footer-inner">
       <span class="footer-logo">Play Instigator</span>
       <span class="footer-location">Singapore</span>
-      <span class="footer-tagline">Your excuse to make friends.</span>
+      <span class="footer-tagline">Instigating real play.</span>
       <a href="/privacy.html" class="footer-privacy">Privacy Policy</a>
     </div>
   </footer>
@@ -522,7 +583,7 @@ class SiteAnimator {
     const rot = Math.random() * 30 - 15;
     Object.assign(el.style, {
       position:      'absolute',
-      zIndex:        '5',
+      zIndex:        '1',
       pointerEvents: 'none',
       width:         size + 'px',
       height:        h + 'px',
@@ -652,5 +713,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script src="/game.js"></script>
 </body>
 </html>
